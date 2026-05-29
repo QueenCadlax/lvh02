@@ -30,6 +30,10 @@ interface Experience {
 
 interface TourismLandingPremiumProps {
   navigate?: (view: string, category?: string, id?: string) => void;
+<<<<<<< HEAD
+=======
+  businesses?: any[];
+>>>>>>> 65bc3f0 (Initial commit or updated project)
 }
 
 const ExperienceCard = React.memo(({ experience, onFavorite, onViewDetail }: any) => (

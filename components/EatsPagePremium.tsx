@@ -165,6 +165,7 @@ const EatsPagePremium: React.FC<{ navigate: (view: string, category?: string, id
           </div>
         </div>
 
+<<<<<<< HEAD
         {/* FEATURED: TRENDING */}
         {trending.length > 0 && (
           <section>
@@ -182,6 +183,8 @@ const EatsPagePremium: React.FC<{ navigate: (view: string, category?: string, id
           </section>
         )}
 
+=======
+>>>>>>> 65bc3f0 (Initial commit or updated project)
         {/* FEATURED: SHISANYAMA */}
         {shisanyama.length > 0 && (
           <section>
@@ -204,7 +207,11 @@ const EatsPagePremium: React.FC<{ navigate: (view: string, category?: string, id
           <h2 className="text-2xl font-bold mb-6">All Restaurants <span className="text-sm text-gray-400">({filtered.length} {searchTerm ? 'search ' : ''}results)</span></h2>
           {filtered.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+<<<<<<< HEAD
               {filtered.map(e => (
+=======
+              {filtered.slice(0, 4).map(e => (
+>>>>>>> 65bc3f0 (Initial commit or updated project)
                 <EateryCard key={e.id} eatery={e} onView={handleView} onContact={handleContact} />
               ))}
             </div>
