@@ -3336,7 +3336,7 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                             <div className="mb-16">
                         <h2 className="text-2xl font-serif text-gold-400 mb-1">Featured Properties</h2>
                                 <p className="text-sm text-gray-400 mb-8">Curated selection of exceptional properties</p>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                <div className="property-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                                     {filteredProperties.filter(p => p.isFeatured).slice(0, 4).map(item => (
                                         <div key={item.id} onClick={() => navigate('property-detail', undefined, item.id)} className="group cursor-pointer rounded-xl overflow-hidden" style={{ background: '#000000', border: '1px solid rgba(255,255,255,0.03)', transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease', display: 'flex', flexDirection: 'column', height: '100%' }}>
                                             
@@ -3419,7 +3419,7 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                         <div>
                             <h2 className="text-2xl font-serif text-white mb-1">All Properties</h2>
                             <p className="text-sm text-gray-400 mb-8">{filteredProperties.length} available</p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            <div className="property-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" style={{ gridAutoFlow: 'dense' }}>
                                 {filteredProperties.slice(0, 4).map(item => (
                                     <div key={item.id} onClick={() => navigate('property-detail', undefined, item.id)} className="group cursor-pointer rounded-xl overflow-hidden" style={{ background: '#000000', border: '1px solid rgba(255,255,255,0.03)', transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease', display: 'flex', flexDirection: 'column', height: '100%' }}>
                                         
@@ -3484,6 +3484,20 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                                         <style>{`
                                             .group { transform: translateY(0); }
                                             .group:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.2); border-color: rgba(201,162,77,0.3); }
+                                            
+                                            /* FORCE responsive property grids */
+                                            @media (max-width: 767px) {
+                                                .property-grid { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+                                            }
+                                            @media (min-width: 768px) and (max-width: 1023px) {
+                                                .property-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+                                            }
+                                            @media (min-width: 1024px) and (max-width: 1279px) {
+                                                .property-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+                                            }
+                                            @media (min-width: 1280px) {
+                                                .property-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+                                            }
                                         `}</style>
                                     </div>
                                 ))}
