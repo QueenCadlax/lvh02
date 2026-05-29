@@ -3345,7 +3345,7 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                             <div className="mb-16">
                         <h2 className="text-2xl font-serif text-gold-400 mb-1">Featured Properties</h2>
                                 <p className="text-sm text-gray-400 mb-8">Curated selection of exceptional properties</p>
-                                <div className="grid grid-cols-4 gap-6">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                                     {filteredProperties.filter(p => p.isFeatured).slice(0, 4).map(item => (
                                         <div key={item.id} onClick={() => navigate('property-detail', undefined, item.id)} className="group cursor-pointer rounded-xl overflow-hidden" style={{ background: '#000000', border: '1px solid rgba(255,255,255,0.03)', transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease', display: 'flex', flexDirection: 'column', height: '100%' }}>
                                             
@@ -3430,7 +3430,7 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                         <div>
                             <h2 className="text-2xl font-serif text-white mb-1">All Properties</h2>
                             <p className="text-sm text-gray-400 mb-8">{filteredProperties.length} available</p>
-                            <div className="grid grid-cols-4 gap-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                                 {filteredProperties.slice(0, 4).map(item => (
 <<<<<<< HEAD
                                     <div key={item.id} onClick={() => navigate('property-detail', undefined, item.id)} className="group cursor-pointer rounded-xl overflow-hidden" style={{ background: '#000000', border: '1px solid rgba(255,255,255,0.03)', transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease', display: 'flex', flexDirection: 'column', height: '100%' }}>
