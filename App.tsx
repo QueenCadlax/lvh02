@@ -337,11 +337,7 @@ import EatsPage from './components/EatsPage';
 import RetailPage from './components/RetailPage';
 import RetailDetailView from './components/RetailDetailView';
 import BusinessPage from './components/BusinessPage';
-<<<<<<< HEAD
 import BusinessDetailViewComprehensive from './components/BusinessDetailViewComprehensive';
-=======
-import BusinessDetailViewApple from './components/BusinessDetailViewApple';
->>>>>>> 65bc3f0 (Initial commit or updated project)
 import ProfessionalServiceDetail from './components/ProfessionalServiceDetail';
 import LegalFinancePageV2 from './components/LegalFinancePageV2';
 import LegalFinanceDetail from './components/LegalFinanceDetail';
@@ -359,11 +355,7 @@ import TransportPagePremium from './components/TransportPagePremium';
 import TransportLandingPage from './components/TransportLandingPage';
 import TransportDetailPage from './components/TransportDetailPage';
 import TransportDetailPremium from './components/TransportDetailPremium';
-<<<<<<< HEAD
 import StaysDetailPremium from './components/StaysDetailPremium';
-=======
-import StaysDetailLuxury from './components/StaysDetailLuxury';
->>>>>>> 65bc3f0 (Initial commit or updated project)
 import EatsPagePremium from './components/EatsPagePremium';
 import { RFQPage } from './components/RFQPage';
 import VIPItineraryPlanner from './components/VIPItineraryPlanner';
@@ -3339,7 +3331,6 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                     </div>
                 ) : (
                     <>
-<<<<<<< HEAD
                         {/* Featured Properties Section - CURATED ONLY */}
                         {filteredProperties.some(p => p.isFeatured) && (
                             <div className="mb-16">
@@ -3424,15 +3415,12 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                             </div>
                         )}
 
-=======
->>>>>>> 65bc3f0 (Initial commit or updated project)
                         {/* All Properties Section */}
                         <div>
                             <h2 className="text-2xl font-serif text-white mb-1">All Properties</h2>
                             <p className="text-sm text-gray-400 mb-8">{filteredProperties.length} available</p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                                 {filteredProperties.slice(0, 4).map(item => (
-<<<<<<< HEAD
                                     <div key={item.id} onClick={() => navigate('property-detail', undefined, item.id)} className="group cursor-pointer rounded-xl overflow-hidden" style={{ background: '#000000', border: '1px solid rgba(255,255,255,0.03)', transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease', display: 'flex', flexDirection: 'column', height: '100%' }}>
                                         
                                         {/* IMAGE SECTION - 65% */}
@@ -3445,22 +3433,6 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                                             />
                                             {/* gradient for text readability */}
                                             <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '40%', background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%)', pointerEvents: 'none' }} />
-=======
-                                    <div key={item.id} onClick={() => navigate('property-detail', undefined, item.id)} className="group cursor-pointer overflow-hidden" style={{ background: 'linear-gradient(135deg, rgba(201,162,77,0.05) 0%, rgba(0,0,0,0.8) 100%)', border: '1px solid rgba(201,162,77,0.3)', borderRadius: '16px', transition: 'all 320ms cubic-bezier(0.4, 0, 0.2, 1)', display: 'flex', flexDirection: 'column', height: '100%', backdropFilter: 'blur(10px)' }}>
-                                        
-                                        {/* IMAGE SECTION - 60% */}
-                                        <div style={{ height: '60%', position: 'relative', overflow: 'hidden', borderRadius: '15px 15px 0 0' }}>
-                                            <img 
-                                                src={item.image} 
-                                                alt={item.title}
-                                                style={{ width: '100%', height: '100%', objectFit: 'cover', transformOrigin: 'center', transition: 'transform 500ms cubic-bezier(0.4, 0, 0.2, 1)' }}
-                                                className="group-hover:transform group-hover:scale-110"
-                                            />
-                                            {/* premium gradient overlay */}
-                                            <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '50%', background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%)', pointerEvents: 'none' }} />
-                                            {/* top accent line */}
-                                            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '1px', background: 'linear-gradient(90deg, transparent, rgba(201,162,77,0.6), transparent)', pointerEvents: 'none' }} />
->>>>>>> 65bc3f0 (Initial commit or updated project)
 
                                             {/* Favorite Button - Top Right */}
                                             <button
@@ -3468,7 +3440,6 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                                                     e.stopPropagation();
                                                     toggleFavorite(item.id);
                                                 }}
-<<<<<<< HEAD
                                                 style={{ position: 'absolute', right: 12, top: 12, width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', padding: 0 }}
                                             >
                                                 {!favorites.includes(item.id) ? (
@@ -3477,24 +3448,12 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                                                     </svg>
                                                 ) : (
                                                     <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-=======
-                                                style={{ position: 'absolute', right: 16, top: 16, width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.6)', border: '1px solid rgba(201,162,77,0.4)', borderRadius: '50%', padding: 0, cursor: 'pointer', backdropFilter: 'blur(8px)', transition: 'all 280ms ease' }}
-                                                className="hover:bg-black/80 hover:border-gold-400"
-                                            >
-                                                {!favorites.includes(item.id) ? (
-                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" stroke="#C9A24D" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-                                                    </svg>
-                                                ) : (
-                                                    <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
->>>>>>> 65bc3f0 (Initial commit or updated project)
                                                         <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" fill="#C9A24D" />
                                                     </svg>
                                                 )}
                                             </button>
                                         </div>
 
-<<<<<<< HEAD
                                         {/* CONTENT SECTION - 35% */}
                                         <div style={{ padding: '12px 14px', color: '#FFFFFF', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '35%', fontSize: 14 }}>
                                             <div>
@@ -3520,54 +3479,11 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                                                 <span>•</span>
                                                 <span>{item.baths} Bath{item.baths !== 1 ? 's' : ''}</span>
                                             </div>
-=======
-                                        {/* CONTENT SECTION - 40% */}
-                                        <div style={{ padding: '12px 14px', color: '#FFFFFF', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '40%', fontSize: 14 }}>
-                                            <div>
-                                                {/* Location & Type - Minimal */}
-                                                <div style={{ fontSize: 10, color: '#9DA0A6', marginBottom: 6, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                                                    {item.area} • {item.type || 'PROPERTY'}
-                                                </div>
-
-                                                {/* Title Only - No Duplication */}
-                                                <h3 style={{ margin: 0, fontSize: 15, fontWeight: 500, color: '#FFFFFF', lineHeight: '1.3', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', marginBottom: 6, fontFamily: "'Georgia', 'Garamond', serif", letterSpacing: '-0.2px' }}>
-                                                    {item.title}
-                                                </h3>
-
-                                                {/* Price - Bold & Gold */}
-                                                <div style={{ fontSize: 14, fontWeight: 700, color: '#C9A24D', fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", letterSpacing: '0.3px', marginBottom: 8 }}>
-                                                    {item.price}
-                                                </div>
-
-                                                {/* Features - Clean Text */}
-                                                <div style={{ fontSize: 11, color: '#B8B8B8', fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", lineHeight: '1.4', marginBottom: 8 }}>
-                                                    {item.beds} Bed{item.beds !== 1 ? 's' : ''} • {item.baths} Bath{item.baths !== 1 ? 's' : ''}
-                                                </div>
-                                            </div>
-
-                                            {/* Agent Info - Listed By */}
-                                            {item.agentName && (
-                                                <div style={{ display: 'flex', alignItems: 'center', gap: 8, borderTop: '1px solid rgba(201,162,77,0.15)', paddingTop: 8 }}>
-                                                    {item.agentImage && (
-                                                        <img 
-                                                            src={item.agentImage}
-                                                            alt={item.agentName}
-                                                            style={{ width: 24, height: 24, borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(201,162,77,0.3)', flexShrink: 0 }}
-                                                        />
-                                                    )}
-                                                    <span style={{ fontSize: 11, color: '#C9A24D', fontWeight: 400, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>Listed by {item.agentName}</span>
-                                                </div>
-                                            )}
->>>>>>> 65bc3f0 (Initial commit or updated project)
                                         </div>
 
                                         <style>{`
                                             .group { transform: translateY(0); }
-<<<<<<< HEAD
                                             .group:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.2); border-color: rgba(201,162,77,0.3); }
-=======
-                                            .group:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(201,162,77,0.15), 0 8px 16px rgba(0,0,0,0.4); border-color: rgba(201,162,77,0.6); }
->>>>>>> 65bc3f0 (Initial commit or updated project)
                                         `}</style>
                                     </div>
                                 ))}
@@ -4184,7 +4100,6 @@ const HomeView = ({ navigate, favorites, toggleFavorite, businesses, activeArea,
 
             <ActivityTicker />
             <SponsoredSection />
-<<<<<<< HEAD
             <section className="py-12 sm:py-16 md:py-20 bg-[#050505] border-t border-white/5">
               <div className="w-full px-3 sm:px-4 md:px-6 lg:px-8">
                 <div className="max-w-6xl mx-auto">
@@ -4212,38 +4127,6 @@ const HomeView = ({ navigate, favorites, toggleFavorite, businesses, activeArea,
                   </div>
                 </div>
               </div>
-=======
-            <section className="py-20 sm:py-24 md:py-32 bg-[#050505]">
-              <div className="w-full px-3 sm:px-4 md:px-6 lg:px-8">
-                <div className="max-w-2xl mx-auto">
-                  {/* Subtle gold accent line */}
-                  <div className="h-px w-12 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mb-12 sm:mb-14 md:mb-16" style={{ animation: 'fadeIn 1.2s ease-out' }} />
-                  
-                  {/* Editorial statement */}
-                  <div className="text-center">
-                    <p className="text-base sm:text-lg md:text-xl lg:text-2xl font-serif text-white leading-relaxed opacity-95" style={{ letterSpacing: '0.3px', animation: 'fadeIn 1s ease-out' }}>
-                      LOWVELDHUB exists to spotlight the finest experiences, businesses, and destinations across Mpumalanga within one refined digital ecosystem.
-                    </p>
-                    
-                    {/* Optional tiny caption */}
-                    <p className="text-xs sm:text-sm text-gray-500 mt-8 sm:mt-10 md:mt-12 font-light tracking-widest uppercase" style={{ letterSpacing: '0.15em' }}>Curated for the Lowveld</p>
-                  </div>
-                </div>
-              </div>
-              
-              <style>{`
-                @keyframes fadeIn {
-                  from {
-                    opacity: 0;
-                    transform: translateY(10px);
-                  }
-                  to {
-                    opacity: 1;
-                    transform: translateY(0);
-                  }
-                }
-              `}</style>
->>>>>>> 65bc3f0 (Initial commit or updated project)
             </section>
       
       <MarketplaceStoryCards navigate={navigate} />
@@ -5106,11 +4989,7 @@ function App() {
     case 'retail': return <RetailPage navigate={handleNavigate} />;
     case 'retail-detail': return <RetailDetailView retailerId={selectedBusinessId} navigate={handleNavigate} />;
     case 'business-professional': return <BusinessPage navigate={handleNavigate} />;
-<<<<<<< HEAD
     case 'business-professional-detail': return <BusinessDetailViewComprehensive businessId={selectedBusinessId} navigate={handleNavigate} favorites={favorites} toggleFavorite={toggleFavorite} businesses={localBusinesses} />;
-=======
-    case 'business-professional-detail': return <BusinessDetailViewApple businessId={selectedBusinessId} navigate={handleNavigate} favorites={favorites} toggleFavorite={toggleFavorite} businesses={localBusinesses} />;
->>>>>>> 65bc3f0 (Initial commit or updated project)
     case 'nightlife': return <NightlifePage navigate={handleNavigate} />;
     case 'nightlife-detail': return <NightlifeDetailView venueId={selectedBusinessId} navigate={handleNavigate} />;
     case 'premium': return <ListingGridView title="Luxury Partners" items={premiumListings} type="business" favorites={favorites} toggleFavorite={toggleFavorite} navigate={handleNavigate} />;
@@ -5120,11 +4999,7 @@ function App() {
     case 'stays-detail': {
       const stay = localBusinesses.find(b => b.id === selectedBusinessId);
       if (!stay) return <NotFoundView navigate={handleNavigate} />;
-<<<<<<< HEAD
       return <StaysDetailPremium stay={stay as any} navigate={handleNavigate} />;
-=======
-      return <StaysDetailLuxury stay={stay as any} navigate={handleNavigate} />;
->>>>>>> 65bc3f0 (Initial commit or updated project)
     }
     case 'tourism': return <TourismLandingPremium navigate={handleNavigate} />;
     case 'destination-detail': {
@@ -5187,11 +5062,7 @@ function App() {
       // ===== CRITICAL FIX #4: Fallback for missing business data =====
       const biz = localBusinesses.find(b => b.id === selectedBusinessId);
       if (!biz) return <NotFoundView navigate={handleNavigate} />;
-<<<<<<< HEAD
       return <BusinessDetailViewComprehensive businessId={selectedBusinessId || 'b1'} navigate={handleNavigate} favorites={favorites} toggleFavorite={toggleFavorite} businesses={localBusinesses} />;
-=======
-      return <BusinessDetailViewApple businessId={selectedBusinessId || 'b1'} navigate={handleNavigate} favorites={favorites} toggleFavorite={toggleFavorite} businesses={localBusinesses} />;
->>>>>>> 65bc3f0 (Initial commit or updated project)
     }
     case 'seller-reputation': return <SellerReputationDashboard business={localBusinesses.find(b => b.id === selectedBusinessId)} navigate={handleNavigate} />;
     case 'rfq': return <RFQPage rfqs={requestsForQuoteData} quotes={quoteResponsesData} navigate={handleNavigate} />;
