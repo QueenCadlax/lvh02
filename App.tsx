@@ -3307,7 +3307,7 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                 </div>
             </div>
 
-            {/* Properties Grid */}
+            {/* Properties Section - FRESH CLEAN LAYOUT */}
             <div className="container mx-auto px-4 py-12 pb-24">
                 {filteredProperties.length === 0 ? (
                     <div className="py-24 text-center">
@@ -3331,174 +3331,176 @@ const RealEstateView = ({ navigate, favorites, toggleFavorite }: any) => {
                     </div>
                 ) : (
                     <>
-                        {/* Featured Properties Section - CURATED ONLY */}
+                        {/* Featured Properties */}
                         {filteredProperties.some(p => p.isFeatured) && (
-                            <div className="mb-16">
-                        <h2 className="text-2xl font-serif text-gold-400 mb-1">Featured Properties</h2>
-                                <p className="text-sm text-gray-400 mb-8">Curated selection of exceptional properties</p>
-                                <div className="property-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            <div className="mb-20">
+                                <h2 className="text-3xl font-serif text-gold-400 mb-2">Featured Properties</h2>
+                                <p className="text-gray-400 mb-8">Curated selection of exceptional properties</p>
+                                
+                                <style>{`
+                                    .property-card {
+                                        cursor: pointer;
+                                        border-radius: 12px;
+                                        overflow: hidden;
+                                        background: #000;
+                                        border: 1px solid rgba(255,255,255,0.05);
+                                        transition: all 280ms ease;
+                                        display: flex;
+                                        flex-direction: column;
+                                        height: 100%;
+                                        min-height: 320px;
+                                    }
+                                    
+                                    .property-card:hover {
+                                        transform: translateY(-8px);
+                                        border-color: rgba(201,162,77,0.5);
+                                        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+                                    }
+                                    
+                                    .property-image {
+                                        width: 100%;
+                                        height: 220px;
+                                        object-fit: cover;
+                                        background: #111;
+                                    }
+                                    
+                                    .property-content {
+                                        padding: 16px;
+                                        flex: 1;
+                                        display: flex;
+                                        flex-direction: column;
+                                        justify-content: space-between;
+                                    }
+                                    
+                                    .properties-wrapper {
+                                        display: flex;
+                                        flex-wrap: wrap;
+                                        gap: 20px;
+                                    }
+                                    
+                                    /* Mobile: 1 column */
+                                    .properties-wrapper { gap: 16px; }
+                                    .property-card { flex-basis: 100%; max-width: 100%; }
+                                    
+                                    /* Tablet: 2 columns */
+                                    @media (min-width: 640px) {
+                                        .properties-wrapper { gap: 20px; }
+                                        .property-card { flex-basis: calc(50% - 10px); max-width: calc(50% - 10px); }
+                                    }
+                                    
+                                    /* Large tablet: 3 columns */
+                                    @media (min-width: 1024px) {
+                                        .properties-wrapper { gap: 24px; }
+                                        .property-card { flex-basis: calc(33.333% - 16px); max-width: calc(33.333% - 16px); }
+                                    }
+                                    
+                                    /* Desktop: 4 columns */
+                                    @media (min-width: 1280px) {
+                                        .properties-wrapper { gap: 24px; }
+                                        .property-card { flex-basis: calc(25% - 18px); max-width: calc(25% - 18px); }
+                                    }
+                                `}</style>
+                                
+                                <div className="properties-wrapper">
                                     {filteredProperties.filter(p => p.isFeatured).slice(0, 4).map(item => (
-                                        <div key={item.id} onClick={() => navigate('property-detail', undefined, item.id)} className="group cursor-pointer rounded-xl overflow-hidden" style={{ background: '#000000', border: '1px solid rgba(255,255,255,0.03)', transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease', display: 'flex', flexDirection: 'column', height: '100%' }}>
-                                            
-                                            {/* IMAGE SECTION - 65% */}
-                                            <div style={{ height: '65%', position: 'relative', overflow: 'hidden' }}>
+                                        <div key={item.id} className="property-card" onClick={() => navigate('property-detail', undefined, item.id)}>
+                                            <div style={{ position: 'relative', overflow: 'hidden', flex: '0 0 auto' }}>
                                                 <img 
                                                     src={item.image} 
                                                     alt={item.title}
-                                                    style={{ width: '100%', height: '100%', objectFit: 'cover', transformOrigin: 'center', transition: 'transform 420ms ease' }}
-                                                    className="group-hover:transform group-hover:scale-105"
+                                                    className="property-image"
                                                 />
-                                                {/* gradient for text readability */}
-                                                <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '40%', background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%)', pointerEvents: 'none' }} />
-
-                                                {/* Favorite Button - Top Right */}
+                                                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 100%)', pointerEvents: 'none' }} />
+                                                
+                                                {/* Favorite Button */}
                                                 <button
                                                     onClick={(e) => {
                                                         e.stopPropagation();
                                                         toggleFavorite(item.id);
                                                     }}
-                                                    style={{ position: 'absolute', right: 12, top: 12, width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', padding: 0 }}
+                                                    style={{ position: 'absolute', right: 12, top: 12, background: 'rgba(0,0,0,0.5)', border: 'none', width: 40, height: 40, borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                                                 >
-                                                    {!favorites.includes(item.id) ? (
-                                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" stroke="#FFFFFF" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" />
+                                                    {favorites.includes(item.id) ? (
+                                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#C9A24D" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" />
                                                         </svg>
                                                     ) : (
-                                                        <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" fill="#C9A24D" />
+                                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" strokeWidth="1.5" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" />
                                                         </svg>
                                                     )}
                                                 </button>
-
-                                                {/* Featured Badge - Top Left */}
+                                                
+                                                {/* Featured Badge */}
                                                 {item.isFeatured && (
                                                     <div style={{ position: 'absolute', left: 12, top: 12 }}>
-                                                        <span style={{ display: 'inline-block', padding: '4px 8px', borderRadius: 6, fontSize: 10, fontWeight: 700, color: '#000', background: '#C9A24D', letterSpacing: '0.05em' }}>FEATURED</span>
+                                                        <span style={{ background: '#C9A24D', color: '#000', padding: '4px 12px', borderRadius: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.05em' }}>FEATURED</span>
                                                     </div>
                                                 )}
                                             </div>
-
-                                            {/* CONTENT SECTION - 35% */}
-                                            <div style={{ padding: '12px 14px', color: '#FFFFFF', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '35%', fontSize: 14 }}>
+                                            
+                                            <div className="property-content">
                                                 <div>
-                                                    {/* Property Type & Area */}
-                                                    <div style={{ fontSize: 11, color: '#9DA0A6', marginBottom: 6, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-                                                        {item.type || 'Property'} • {item.area}
-                                                    </div>
-
-                                                    {/* Title */}
-                                                    <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: '#FFFFFF', lineHeight: '1.3', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', marginBottom: 6, fontFamily: "'Georgia', 'Garamond', serif" }}>
-                                                        {item.title}
-                                                    </h3>
-
-                                                    {/* Price */}
-                                                    <div style={{ fontSize: 14, fontWeight: 700, color: '#FFFFFF', fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-                                                        {item.price}
-                                                    </div>
+                                                    <p style={{ fontSize: 12, color: '#999', margin: '0 0 8px 0' }}>{item.type} • {item.area}</p>
+                                                    <h3 style={{ fontSize: 16, fontWeight: 600, color: '#FFF', margin: '0 0 8px 0', lineHeight: 1.3 }}>{item.title}</h3>
+                                                    <p style={{ fontSize: 15, fontWeight: 700, color: '#C9A24D', margin: 0 }}>{item.price}</p>
                                                 </div>
-
-                                                {/* Specs */}
-                                                <div style={{ fontSize: 11, color: '#9DA0A6', display: 'flex', gap: 8, borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 8, marginTop: 8, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-                                                    <span>{item.beds} Bed{item.beds !== 1 ? 's' : ''}</span>
-                                                    <span>•</span>
-                                                    <span>{item.baths} Bath{item.baths !== 1 ? 's' : ''}</span>
+                                                <div style={{ fontSize: 12, color: '#999', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 12, marginTop: 12 }}>
+                                                    {item.beds} Bed{item.beds !== 1 ? 's' : ''} • {item.baths} Bath{item.baths !== 1 ? 's' : ''}
                                                 </div>
                                             </div>
-
-                                            <style>{`
-                                                .group { transform: translateY(0); }
-                                                .group:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.2); border-color: rgba(201,162,77,0.3); }
-                                            `}</style>
                                         </div>
                                     ))}
                                 </div>
                             </div>
                         )}
 
-                        {/* All Properties Section */}
+                        {/* All Properties */}
                         <div>
-                            <h2 className="text-2xl font-serif text-white mb-1">All Properties</h2>
-                            <p className="text-sm text-gray-400 mb-8">{filteredProperties.length} available</p>
-                            <div className="property-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" style={{ gridAutoFlow: 'dense' }}>
-                                {filteredProperties.slice(0, 4).map(item => (
-                                    <div key={item.id} onClick={() => navigate('property-detail', undefined, item.id)} className="group cursor-pointer rounded-xl overflow-hidden" style={{ background: '#000000', border: '1px solid rgba(255,255,255,0.03)', transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease', display: 'flex', flexDirection: 'column', height: '100%' }}>
-                                        
-                                        {/* IMAGE SECTION - 65% */}
-                                        <div style={{ height: '65%', position: 'relative', overflow: 'hidden' }}>
+                            <h2 className="text-3xl font-serif text-white mb-2">All Properties</h2>
+                            <p className="text-gray-400 mb-8">{filteredProperties.length} available</p>
+                            
+                            <div className="properties-wrapper">
+                                {filteredProperties.slice(0, 12).map(item => (
+                                    <div key={item.id} className="property-card" onClick={() => navigate('property-detail', undefined, item.id)}>
+                                        <div style={{ position: 'relative', overflow: 'hidden', flex: '0 0 auto' }}>
                                             <img 
                                                 src={item.image} 
                                                 alt={item.title}
-                                                style={{ width: '100%', height: '100%', objectFit: 'cover', transformOrigin: 'center', transition: 'transform 420ms ease' }}
-                                                className="group-hover:transform group-hover:scale-105"
+                                                className="property-image"
                                             />
-                                            {/* gradient for text readability */}
-                                            <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '40%', background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%)', pointerEvents: 'none' }} />
-
-                                            {/* Favorite Button - Top Right */}
+                                            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 100%)', pointerEvents: 'none' }} />
+                                            
+                                            {/* Favorite Button */}
                                             <button
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     toggleFavorite(item.id);
                                                 }}
-                                                style={{ position: 'absolute', right: 12, top: 12, width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', padding: 0 }}
+                                                style={{ position: 'absolute', right: 12, top: 12, background: 'rgba(0,0,0,0.5)', border: 'none', width: 40, height: 40, borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                                             >
-                                                {!favorites.includes(item.id) ? (
-                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" stroke="#FFFFFF" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" />
+                                                {favorites.includes(item.id) ? (
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#C9A24D" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" />
                                                     </svg>
                                                 ) : (
-                                                    <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" fill="#C9A24D" />
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" strokeWidth="1.5" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 21s-6.716-4.35-9.2-7.02C-0.6 9.36 3.4 4.5 7.6 6.28 9.6 7.18 11 9 12 10.44c1-1.44 2.4-3.26 4.4-4.16 4.2-1.78 8.2 3.08 4.8 7.7C18.716 16.65 12 21 12 21z" />
                                                     </svg>
                                                 )}
                                             </button>
                                         </div>
-
-                                        {/* CONTENT SECTION - 35% */}
-                                        <div style={{ padding: '12px 14px', color: '#FFFFFF', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '35%', fontSize: 14 }}>
+                                        
+                                        <div className="property-content">
                                             <div>
-                                                {/* Property Type & Area */}
-                                                <div style={{ fontSize: 11, color: '#9DA0A6', marginBottom: 6, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-                                                    {item.type || 'Property'} • {item.area}
-                                                </div>
-
-                                                {/* Title */}
-                                                <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: '#FFFFFF', lineHeight: '1.3', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', marginBottom: 6, fontFamily: "'Georgia', 'Garamond', serif" }}>
-                                                    {item.title}
-                                                </h3>
-
-                                                {/* Price */}
-                                                <div style={{ fontSize: 14, fontWeight: 700, color: '#FFFFFF', fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-                                                    {item.price}
-                                                </div>
+                                                <p style={{ fontSize: 12, color: '#999', margin: '0 0 8px 0' }}>{item.type} • {item.area}</p>
+                                                <h3 style={{ fontSize: 16, fontWeight: 600, color: '#FFF', margin: '0 0 8px 0', lineHeight: 1.3 }}>{item.title}</h3>
+                                                <p style={{ fontSize: 15, fontWeight: 700, color: '#C9A24D', margin: 0 }}>{item.price}</p>
                                             </div>
-
-                                            {/* Specs */}
-                                            <div style={{ fontSize: 11, color: '#9DA0A6', display: 'flex', gap: 8, borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 8, marginTop: 8, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-                                                <span>{item.beds} Bed{item.beds !== 1 ? 's' : ''}</span>
-                                                <span>•</span>
-                                                <span>{item.baths} Bath{item.baths !== 1 ? 's' : ''}</span>
+                                            <div style={{ fontSize: 12, color: '#999', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 12, marginTop: 12 }}>
+                                                {item.beds} Bed{item.beds !== 1 ? 's' : ''} • {item.baths} Bath{item.baths !== 1 ? 's' : ''}
                                             </div>
                                         </div>
-
-                                        <style>{`
-                                            .group { transform: translateY(0); }
-                                            .group:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.2); border-color: rgba(201,162,77,0.3); }
-                                            
-                                            /* FORCE responsive property grids */
-                                            @media (max-width: 767px) {
-                                                .property-grid { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
-                                            }
-                                            @media (min-width: 768px) and (max-width: 1023px) {
-                                                .property-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-                                            }
-                                            @media (min-width: 1024px) and (max-width: 1279px) {
-                                                .property-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-                                            }
-                                            @media (min-width: 1280px) {
-                                                .property-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-                                            }
-                                        `}</style>
                                     </div>
                                 ))}
                             </div>
